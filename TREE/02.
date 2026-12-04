@@ -1,0 +1,55 @@
+# LeetCode 100 – Same Tree
+
+**Problem:** [LeetCode 100 – Same Tree](https://leetcode.com/problems/same-tree/)
+
+### Approach: Recursion (DFS)
+
+We recursively compare both binary trees node by node.
+
+**Steps:**
+1. If both nodes are NULL, return `true` because both trees have ended.
+2. If only one node is NULL, return `false`.
+3. If the values of both nodes are different, return `false`.
+4. Recursively compare their left subtrees.
+5. Recursively compare their right subtrees.
+6. Return `true` only if both left and right subtrees are identical.
+
+### Code (C++)
+
+```cpp
+class Solution {
+public:
+    bool isSameTree(TreeNode* p, TreeNode* q) {
+
+        if (!p && !q) return true;
+
+        if (!p || !q) return false;
+
+        if (p->val != q->val) return false;
+
+        return isSameTree(p->left, q->left) &&
+               isSameTree(p->right, q->right);
+    }
+};
+```
+
+### Complexity Analysis
+
+- **Time Complexity:** O(N) – Each node is visited at most once.
+- **Space Complexity:** O(H) – Recursion stack space, where H is the height of the tree.
+  - Balanced tree: O(log N)
+  - Skewed tree: O(N)
+
+### Key Learning
+
+- Tree comparison can be performed using recursion (DFS).
+- Both NULL nodes indicate a valid match.
+- One NULL node indicates a structural mismatch.
+- `&&` ensures that both left and right subtrees must be identical.
+- Short-circuit evaluation avoids unnecessary recursive calls.
+
+### Mistake I Corrected
+
+Initially, I returned `true` when the current node values matched. This was incorrect because matching root values do not guarantee identical trees.
+
+**Learning:** Matching current nodes is not enough; the entire tree structure and all corresponding node values must match.
