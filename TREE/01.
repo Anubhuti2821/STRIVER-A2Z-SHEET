@@ -1,0 +1,24 @@
+class Solution {
+public:
+    vector<int> ans;
+
+    vector<int> inorderTraversal(TreeNode* root) {
+        ans.clear();  // Clear previous results
+
+        if(root == NULL)
+            return ans;
+
+        inorderTraversalHelper(root);
+
+        return ans;
+    }
+
+    void inorderTraversalHelper(TreeNode* root) {
+        if(root == NULL)
+            return;
+
+        inorderTraversalHelper(root->left);
+        ans.push_back(root->val);
+        inorderTraversalHelper(root->right);
+    }
+};
