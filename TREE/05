@@ -1,0 +1,75 @@
+# LeetCode 543 – Diameter of Binary Tree
+
+**Problem:** [LeetCode 543 – Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+
+### Approach: Optimized DFS (Single Traversal)
+
+Instead of calculating the height repeatedly for every node, we calculate the height and update the diameter simultaneously using a single DFS traversal.
+
+**Key Idea:**
+
+At every node:
+1. Calculate the height of the left subtree.
+2. Calculate the height of the right subtree.
+3. Calculate the diameter passing through the current node: `leftHeight + rightHeight`.
+4. Update the maximum diameter found so far.
+5. Return the height of the current subtree to its parent.
+
+### C++ Code
+
+```cpp
+class Solution {
+public:
+    int diameter = 0;
+
+    int height(TreeNode* root) {
+
+        if(root == NULL) {
+            return 0;
+        }
+
+        int l = height(root->left);
+        int r = height(root->right);
+
+        diameter = max(diameter, l + r);
+
+        return 1 + max(l, r);
+    }
+
+    int diameterOfBinaryTree(TreeNode* root) {
+
+        height(root);
+
+        return diameter;
+    }
+};
+```
+
+### Complexity Analysis
+
+- **Time Complexity: O(N)** – Every node is visited exactly once.
+- **Space Complexity: O(H)** – Recursion stack space, where H is the height of the tree.
+  - Balanced tree: O(log N)
+  - Skewed tree: O(N)
+
+### Key Learning
+
+1. Diameter is the longest path between any two nodes.
+2. Diameter is measured in edges, not nodes.
+3. The longest path does not necessarily pass through the root.
+4. At every node, calculate `leftHeight + rightHeight`.
+5. Maintain a global variable to store the maximum diameter.
+6. Calculate height and diameter simultaneously using DFS.
+
+### Optimization Comparison
+
+| Approach | Time Complexity | Space Complexity |
+|---|---|---|
+| Naive (Separate Functions) | O(N²) | O(H) |
+| Optimized (Single DFS) | O(N) | O(H) |
+
+### Main Takeaway
+
+Avoid repeated height calculations by updating the diameter during the height calculation itself.
+
+This reduces the time complexity from O(N²) to O(N).
