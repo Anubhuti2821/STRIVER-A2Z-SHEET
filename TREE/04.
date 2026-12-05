@@ -1,0 +1,90 @@
+# LeetCode 543 – Diameter of Binary Tree
+
+**Problem:** [LeetCode 543 – Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/)
+
+### Approach: Recursion (Separate Height and Diameter Functions)
+
+We use the height of left and right subtrees to calculate the diameter passing through each node.
+
+The diameter can:
+1. Pass through the current node.
+2. Lie entirely in the left subtree.
+3. Lie entirely in the right subtree.
+
+**Steps:**
+1. If the root is NULL, return 0.
+2. Calculate the height of the left subtree.
+3. Calculate the height of the right subtree.
+4. Calculate the diameter passing through the current node: `leftHeight + rightHeight`.
+5. Recursively calculate the diameter of the left and right subtrees.
+6. Return the maximum of all three possibilities.
+
+### C++ Code
+
+```cpp
+class Solution {
+public:
+    int diameterOfBinaryTree(TreeNode* root) {
+
+        if(root == NULL){
+            return 0;
+        }
+
+        int l = height(root->left);
+        int r = height(root->right);
+
+        int t = l + r;
+
+        int a = diameterOfBinaryTree(root->left);
+        int b = diameterOfBinaryTree(root->right);
+
+        return max(t, max(a,b));
+    }
+
+    int height(TreeNode* root){
+
+        if(root == NULL){
+            return 0;
+        }
+
+        int l = height(root->left);
+        int r = height(root->right);
+
+        return max(l,r) + 1;
+    }
+};
+```
+
+### Complexity Analysis
+
+- **Time Complexity: O(N²) – Worst Case**
+  - Height is recalculated for every node.
+  - This results in repeated traversal of subtrees.
+
+- **Space Complexity: O(H)**
+  - Recursion stack space, where H is the height of the tree.
+  - Balanced tree: O(log N)
+  - Skewed tree: O(N)
+
+### Key Learning
+
+1. Diameter is the longest path between any two nodes.
+2. Diameter is measured in edges, not nodes.
+3. The longest path does not necessarily pass through the root.
+4. At every node, consider three possibilities:
+   - Diameter passing through the current node.
+   - Diameter in the left subtree.
+   - Diameter in the right subtree.
+5. Use `max(t, max(a,b))` to find the overall diameter.
+
+### Important Formula
+
+**Diameter passing through current node:**
+
+`leftHeight + rightHeight`
+
+### Optimization
+
+The naive approach calculates height repeatedly, resulting in O(N²) time complexity in the worst case.
+
+It can be optimized to O(N) using a single DFS traversal, calculating height and updating the diameter simultaneously.
