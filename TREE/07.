@@ -1,0 +1,58 @@
+# Children Sum Property
+
+**Problem:** Check whether a binary tree satisfies the Children Sum Property.
+
+## Approach: Recursion (DFS)
+
+For every non-leaf node:
+1. Calculate the left child's value. If the left child is NULL, consider it `0`.
+2. Calculate the right child's value. If the right child is NULL, consider it `0`.
+3. Check whether `left + right == root->val`.
+4. Recursively validate the left and right subtrees.
+5. A leaf node automatically satisfies the property.
+
+## C++ Code
+
+```cpp
+class Solution {
+public:
+    bool checkChildrenSum(TreeNode* root) {
+        if(root == NULL) {
+            return true;
+        }
+
+        // Leaf node
+        if(root->left == NULL && root->right == NULL) {
+            return true;
+        }
+
+        int l = root->left != NULL ? root->left->val : 0;
+        int r = root->right != NULL ? root->right->val : 0;
+
+        if(l + r != root->val) {
+            return false;
+        }
+
+        bool A = checkChildrenSum(root->left);
+        bool B = checkChildrenSum(root->right);
+
+        return A && B;
+    }
+};
+```
+
+## Complexity Analysis
+
+- **Time Complexity:** O(N) — Each node is visited once.
+- **Auxiliary Space:** O(H) — Recursion stack, where H is the height of the tree.
+
+## Key Learnings
+
+- A leaf node automatically satisfies the Children Sum Property.
+- A missing child contributes `0` to the sum.
+- Both left and right subtrees must satisfy the property.
+- Use `A && B` because both recursive calls must return `true`.
+
+## Commit Message
+
+`Solved Children Sum Property using recursive DFS`
