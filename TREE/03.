@@ -1,0 +1,82 @@
+# LeetCode 110 – Balanced Binary Tree
+
+**Problem:** [LeetCode 110 – Balanced Binary Tree](https://leetcode.com/problems/balanced-binary-tree/)
+
+### Approach: Optimized DFS (Bottom-Up Recursion)
+
+Instead of calculating the height repeatedly for every node, we calculate the height and check balance simultaneously using a single DFS traversal.
+
+**Key Idea:**
+- Return `0` if the node is NULL.
+- Recursively calculate the left subtree's height.
+- If the left subtree is unbalanced, return `-1`.
+- Recursively calculate the right subtree's height.
+- If the right subtree is unbalanced, return `-1`.
+- Check whether the difference between left and right heights is greater than 1.
+- If unbalanced, return `-1`.
+- Otherwise, return `1 + max(leftHeight, rightHeight)`.
+
+**Why -1?**
+
+We use `-1` as a special indicator that the subtree is unbalanced.
+
+If any subtree returns `-1`, its parent immediately returns `-1` without further unnecessary calculations.
+
+### C++ Code
+
+```cpp
+class Solution {
+public:
+    bool isBalanced(TreeNode* root) {
+        return dfsHeight(root) != -1;
+    }
+
+    int dfsHeight(TreeNode* root) {
+
+        if(root == NULL) {
+            return 0;
+        }
+
+        int leftHeight = dfsHeight(root->left);
+
+        if(leftHeight == -1) {
+            return -1;
+        }
+
+        int rightHeight = dfsHeight(root->right);
+
+        if(rightHeight == -1) {
+            return -1;
+        }
+
+        if(abs(leftHeight - rightHeight) > 1) {
+            return -1;
+        }
+
+        return max(leftHeight, rightHeight) + 1;
+    }
+};
+```
+
+### Complexity Analysis
+
+- **Time Complexity: O(N)** – Every node is visited at most once.
+- **Space Complexity: O(H)** – Recursion stack space, where H is the height of the tree.
+  - Balanced tree: O(log N)
+  - Skewed tree: O(N)
+
+### Key Learning
+
+1. Learned Bottom-Up DFS for binary trees.
+2. Height calculation and balance checking can be performed in a single traversal.
+3. Used `-1` as a sentinel value to indicate an unbalanced subtree.
+4. Used early termination to avoid unnecessary recursive calls.
+
+### Optimization: Brute Force vs Optimized
+
+| Approach | Time Complexity |
+|---|---|
+| Separate height() + isBalanced() | O(N²) |
+| Single DFS using -1 | O(N) |
+
+**Main Takeaway:** Instead of calculating subtree heights repeatedly, calculate height and check balance simultaneously using DFS.
