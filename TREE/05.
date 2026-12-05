@@ -1,0 +1,83 @@
+# LeetCode 101 – Symmetric Tree
+
+**Problem:** [LeetCode 101 – Symmetric Tree](https://leetcode.com/problems/symmetric-tree/)
+
+### Approach: Recursion (Mirror Comparison)
+
+We use a helper function to compare two subtrees in a mirror manner.
+
+A binary tree is symmetric if its left and right subtrees are mirror images of each other.
+
+**Steps:**
+
+1. If the root is NULL, return true.
+2. If both nodes are NULL, return true.
+3. If only one node is NULL, return false.
+4. If the values of both nodes are different, return false.
+5. Compare the left child of the first tree with the right child of the second tree.
+6. Compare the right child of the first tree with the left child of the second tree.
+7. Both recursive comparisons must return true.
+
+### C++ Code
+
+```cpp
+class Solution {
+public:
+    bool isSymmetric(TreeNode* root) {
+        if(root == NULL) return true;
+
+        return helper(root->left, root->right);
+    }
+
+    bool helper(TreeNode* r1, TreeNode* r2) {
+
+        if(r1 == NULL && r2 == NULL) {
+            return true;
+        }
+
+        if(r1 == NULL || r2 == NULL) {
+            return false;
+        }
+
+        if(r1->val != r2->val) {
+            return false;
+        }
+
+        bool a = helper(r1->left, r2->right);
+        bool b = helper(r1->right, r2->left);
+
+        return a && b;
+    }
+};
+```
+
+### Complexity Analysis
+
+- **Time Complexity: O(N)** – Each node is visited at most once.
+- **Space Complexity: O(H)** – Recursion stack space, where H is the height of the tree.
+  - Balanced tree: O(log N)
+  - Skewed tree: O(N)
+
+### Key Learning
+
+1. Symmetric trees are mirror images of each other.
+2. Use a helper function to compare two subtrees.
+3. Compare opposite children instead of corresponding children.
+4. Both recursive calls must return true.
+5. Check both NULL nodes before checking whether either node is NULL.
+
+### Important Comparison
+
+| Same Tree | Symmetric Tree |
+|---|---|
+| Compare corresponding children | Compare opposite children |
+| Left ↔ Left | Left ↔ Right |
+| Right ↔ Right | Right ↔ Left |
+| `&&` condition | `&&` condition |
+
+### Main Takeaway
+
+For Symmetric Tree, use mirror recursion:
+
+- `helper(r1->left, r2->right)`
+- `helper(r1->right, r2->left)`
