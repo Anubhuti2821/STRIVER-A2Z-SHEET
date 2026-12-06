@@ -1,0 +1,67 @@
+### 102. Binary Tree Level Order Traversal
+
+**Problem:** Return the level order traversal of a binary tree (left to right, level by level).
+
+**Approach: BFS (Breadth First Search)**
+
+1. Use a queue to store TreeNode pointers.
+2. Push the root node into the queue.
+3. Store the current queue size in `s` to determine the number of nodes at the current level.
+4. Process exactly `s` nodes:
+   - Remove the front node.
+   - Push its left and right children into the queue if they exist.
+   - Store its value in a temporary vector.
+5. Push the temporary vector into the answer.
+6. Clear the temporary vector for the next level.
+
+**Code:**
+
+```cpp
+class Solution {
+public:
+    vector<vector<int>> levelOrder(TreeNode* root) {
+        queue<TreeNode*> q;
+        vector<int> a;
+        vector<vector<int>> post;
+
+        if(root == NULL) return post;
+
+        q.push(root);
+
+        while(!q.empty()) {
+            int s = q.size();
+
+            for(int i = 0; i < s; i++) {
+                TreeNode* n = q.front();
+                q.pop();
+
+                if(n->left != NULL)
+                    q.push(n->left);
+
+                if(n->right != NULL)
+                    q.push(n->right);
+
+                a.push_back(n->val);
+            }
+
+            post.push_back(a);
+            a.clear();
+        }
+
+        return post;
+    }
+};
+```
+
+**Time Complexity:** O(N) — Every node is visited exactly once.
+
+**Space Complexity:** O(N) — Queue and result storage.
+
+**Learning / Mistakes:**
+- Use `queue<TreeNode*>` instead of `queue<int>` because we need access to child pointers.
+- Store `q.size()` before the for loop to process only the current level.
+- Clear the temporary vector after storing each level.
+- Always handle the NULL root case.
+- `post.push_back(a)` copies the current level into the answer before `a.clear()` empties it.
+
+**Key Takeaway:** The main trick in level order traversal is maintaining the current level's size before processing its nodes.
