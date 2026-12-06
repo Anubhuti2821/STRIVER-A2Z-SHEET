@@ -1,0 +1,91 @@
+### Problem: Boundary Traversal of Binary Tree
+
+**Approach: Recursive Traversal**
+
+Boundary traversal is performed in anti-clockwise order using four steps:
+
+1. **Root:** Add the root node.
+2. **Left Boundary:** Traverse top to bottom, excluding leaf nodes. Prefer the left child; otherwise, move right.
+3. **Leaf Nodes:** Collect all leaf nodes from left to right.
+4. **Right Boundary:** Traverse bottom to top, excluding leaf nodes. Prefer the right child; otherwise, move left.
+
+### Code
+
+```cpp
+class Solution {
+public:
+    vector<int> boundary;
+
+    bool isLeaf(TreeNode* root) {
+        return root->left == NULL && root->right == NULL;
+    }
+
+    void l(TreeNode* root) {
+        if (root == NULL || isLeaf(root))
+            return;
+
+        boundary.push_back(root->data);
+
+        if (root->left != NULL)
+            l(root->left);
+        else
+            l(root->right);
+    }
+
+    void m(TreeNode* root) {
+        if (root == NULL)
+            return;
+
+        if (isLeaf(root))
+            boundary.push_back(root->data);
+
+        m(root->left);
+        m(root->right);
+    }
+
+    void r(TreeNode* root) {
+        if (root == NULL || isLeaf(root))
+            return;
+
+        if (root->right != NULL)
+            r(root->right);
+        else
+            r(root->left);
+
+        boundary.push_back(root->data);
+    }
+
+    vector<int> boundaryTraversal(TreeNode* root) {
+        boundary.clear();
+
+        if (root == NULL)
+            return boundary;
+
+        boundary.push_back(root->data);
+
+        if (isLeaf(root))
+            return boundary;
+
+        l(root->left);
+        m(root);
+        r(root->right);
+
+        return boundary;
+    }
+};
+```
+
+*Note: Use the exact function name and signature required by your coding platform.*
+
+### Complexity Analysis
+
+- **Time Complexity:** O(N) — Every node is visited at most a constant number of times.
+- **Auxiliary Space:** O(H) — Recursive call stack, where H is the height of the tree.
+- **Output Space:** O(N) — To store the boundary traversal.
+
+### Key Learnings
+
+- Boundary traversal is not simply a normal preorder or postorder traversal.
+- Leaf nodes must not be included in left and right boundary functions.
+- Right boundary must be added in reverse order (bottom to top).
+- Always handle the single-node tree separately to avoid duplicate root insertion.
