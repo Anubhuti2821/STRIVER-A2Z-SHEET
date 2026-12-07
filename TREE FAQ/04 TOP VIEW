@@ -1,0 +1,175 @@
+# Top View of Binary Tree
+
+**Problem:** [Top View of Binary Tree – GFG](https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1)
+
+## 1. Approach: BFS + Horizontal Distance + Map
+
+1. Use a queue to perform BFS (level-order traversal).
+2. Store each node along with its horizontal distance (line).
+3. Root has horizontal distance `0`.
+4. Left child has `line - 1`.
+5. Right child has `line + 1`.
+6. Maintain a map to store the first node encountered at each horizontal distance.
+7. If a horizontal distance is already present, ignore the new node.
+8. Finally, traverse the map and store the node values in the answer.
+
+**Why BFS?**
+
+BFS visits nodes level by level. Therefore, the first node encountered at a particular horizontal distance is the topmost node.
+
+## 2. Code
+
+```cpp
+class Solution {
+public:
+    vector<int> topView(TreeNode* root) {
+        queue<pair<TreeNode*, int>> q;
+        map<int, int> mpp;
+        vector<int> ans;
+
+        if(root == NULL) return ans;
+
+        q.push({root, 0});
+
+        while(!q.empty()) {
+            auto it = q.front();
+            q.pop();
+
+            TreeNode* n = it.first;
+            int line = it.second;
+
+            if(mpp.find(line) == mpp.end()) {
+                mpp[line] = n->data;
+            }
+
+            if(n->left != NULL) {
+                q.push({n->left, line-1});
+            }
+
+            if(n->right != NULL) {
+                q.push({n->right, line+1});
+            }
+        }
+
+        for(auto i : mpp) {
+            ans.push_back(i.second);
+        }
+
+        return ans;
+    }
+};
+```
+
+## 3. Mistakes I Made
+
+**Mistake 1: Queue declaration**
+
+My code:
+```cpp
+queue<TreeNode*, int> q;
+```
+
+Correct:
+```cpp
+queue<pair<TreeNode*, int>> q;
+```
+
+Learning: When we need to store two values together in a queue, we use `pair`.
+
+**Mistake 2: Pushing elements into the queue**
+
+My code:
+```cpp
+q.push(root, 0);
+```
+
+Correct:
+```cpp
+q.push({root, 0});
+```
+
+Similarly:
+```cpp
+q.push({n->left, line-1});
+q.push({n->right, line+1});
+```
+
+Learning: A pair is pushed together using `{}`.
+
+**Mistake 3: Understanding auto in map**
+
+Initially, I thought that `auto i` in a map would directly hold the element's value, just like it does in a vector.
+
+For example:
+
+```cpp
+vector<int> arr = {10, 20, 30};
+
+for(auto i : arr) {
+    cout << i;
+}
+```
+
+Here, `i` directly represents an integer element.
+
+But in a map:
+
+```cpp
+map<int,int> mpp;
+```
+
+Each element is a key-value pair.
+
+Therefore:
+
+- `i.first` → Key (horizontal distance).
+- `i.second` → Value (node data).
+
+Correct:
+```cpp
+for(auto i : mpp) {
+    ans.push_back(i.second);
+}
+```
+
+We use `.second` because we need node values, not horizontal distances.
+
+## 4. Important Concepts Learned
+
+### Map
+- `mpp.find(line)` searches for a key.
+- `mpp.end()` represents the position after the last element.
+- `mpp.find(line) == mpp.end()` means the key does not exist.
+- `mpp[line] = n->data` inserts the key-value pair.
+
+### Different containers and auto
+
+| Container | What does auto i represent? |
+|---|---|
+| Vector | Element |
+| Array | Element |
+| Set | Element |
+| Map | Key-value pair |
+
+### Horizontal Distance
+
+| Movement | Horizontal Distance |
+|---|---|
+| Root | 0 |
+| Left | line - 1 |
+| Right | line + 1 |
+
+## 5. Complexity Analysis
+
+- **Time Complexity:** O(N log N)
+  - BFS traversal: O(N)
+  - Map insertion/search: O(log N) per node.
+
+- **Space Complexity:** O(N)
+  - Queue + Map + Answer vector.
+
+## 6. Key Learning
+
+The most important takeaway from this problem:
+
+**BFS helps identify the topmost node, horizontal distance identifies its position, and the map ensures that only the first node at each horizontal distance is stored.**
