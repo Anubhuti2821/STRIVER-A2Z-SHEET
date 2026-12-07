@@ -1,0 +1,58 @@
+### Problem: Count Complete Tree Nodes
+**LeetCode:** https://leetcode.com/problems/count-complete-tree-nodes/
+
+### Approach: Binary Tree Height + Recursion
+
+1. Calculate the leftmost height (`lh`) by traversing the left children.
+2. Calculate the rightmost height (`rh`) by traversing the right children.
+3. If `lh == rh`, the subtree is a perfect binary tree. Apply the GP sum formula: `2^h - 1`.
+4. Otherwise, recursively count the left and right subtrees and add the current root.
+
+### Code (C++)
+
+```cpp
+class Solution {
+public:
+    int countNodes(TreeNode* root) {
+        if(root == NULL) {
+            return 0;
+        }
+
+        int lh = 0, rh = 0;
+
+        TreeNode* temp1 = root;
+        while(temp1 != NULL) {
+            lh++;
+            temp1 = temp1->left;
+        }
+
+        TreeNode* temp2 = root;
+        while(temp2 != NULL) {
+            rh++;
+            temp2 = temp2->right;
+        }
+
+        if(lh == rh) {
+            return (1 << lh) - 1;
+        }
+        else {
+            return 1 + countNodes(root->left) + countNodes(root->right);
+        }
+    }
+};
+```
+
+### Time Complexity
+- Height calculation: O(log n) per recursive call.
+- Overall: **O(log² n)**.
+
+### Space Complexity
+- O(log n) recursion stack.
+
+### Mistakes & Learnings
+
+1. Initially traversed the left subtree in both height calculations. Corrected the second traversal to `temp2->right`.
+2. Understood that equal leftmost and rightmost heights indicate a perfect binary tree.
+3. Learned to use GP sum to calculate the number of nodes in a perfect binary tree.
+4. Understood how complete binary tree properties help optimize an otherwise O(n) traversal.
+5. Recognized that the height comparison must be performed for every recursive subtree.
