@@ -1,0 +1,150 @@
+# Bottom View of Binary Tree
+
+**Problem:** Bottom View of Binary Tree – GFG
+
+## 1. Approach: BFS + Horizontal Distance + Map
+
+1. Use a queue to perform BFS (level-order traversal).
+2. Store each node along with its horizontal distance (HD).
+3. Root has HD = 0.
+4. Left child has HD = line - 1.
+5. Right child has HD = line + 1.
+6. Maintain a map where:
+   - Key = Horizontal distance.
+   - Value = Node's data.
+7. Whenever we encounter a node at an already existing horizontal distance, overwrite its previous value.
+8. Finally, traverse the map and store the values in the answer vector.
+
+**Why BFS?**
+
+BFS visits nodes level by level. As we encounter deeper nodes, they overwrite the previous values at the same horizontal distance.
+
+Therefore, the last stored node at each horizontal distance represents the Bottom View.
+
+## 2. Code
+
+```cpp
+class Solution {
+public:
+    vector<int> bottomView(TreeNode* root) {
+        queue<pair<TreeNode*, int>> q;
+        map<int, int> mpp;
+        vector<int> ans;
+
+        if(root == NULL) return ans;
+
+        q.push({root, 0});
+
+        while(!q.empty()) {
+            auto it = q.front();
+            q.pop();
+
+            TreeNode* n = it.first;
+            int line = it.second;
+
+            mpp[line] = n->data;
+
+            if(n->left != NULL) {
+                q.push({n->left, line-1});
+            }
+
+            if(n->right != NULL) {
+                q.push({n->right, line+1});
+            }
+        }
+
+        for(auto i : mpp) {
+            ans.push_back(i.second);
+        }
+
+        return ans;
+    }
+};
+```
+
+## 3. Mistakes and Learning Points
+
+There were no conceptual mistakes in my final implementation.
+
+Important C++ STL concepts learned:
+
+**1. Queue of pairs**
+
+```cpp
+queue<pair<TreeNode*, int>> q;
+```
+
+We use a pair because we need to store:
+- TreeNode pointer.
+- Horizontal distance.
+
+**2. Inserting a pair**
+
+```cpp
+q.push({root, 0});
+```
+
+**3. Accessing pair elements**
+
+```cpp
+auto it = q.front();
+
+TreeNode* n = it.first;
+int line = it.second;
+```
+
+- `first` stores the node pointer.
+- `second` stores the horizontal distance.
+
+**4. Map iteration**
+
+```cpp
+for(auto i : mpp) {
+    ans.push_back(i.second);
+}
+```
+
+In a map:
+- `i.first` = Key (horizontal distance).
+- `i.second` = Value (node data).
+
+We use `.second` because we need node values in our answer.
+
+## 4. Top View vs Bottom View
+
+| Top View | Bottom View |
+|---|---|
+| Stores the first node at each HD. | Overwrites the previous node at each HD. |
+| Uses a condition to check whether the HD exists. | Directly updates the map. |
+| Shows the topmost node. | Shows the bottommost node. |
+
+Top View:
+```cpp
+if(mpp.find(line) == mpp.end()) {
+    mpp[line] = n->data;
+}
+```
+
+Bottom View:
+```cpp
+mpp[line] = n->data;
+```
+
+## 5. Complexity Analysis
+
+- **Time Complexity:** O(N log N)
+  - BFS traversal: O(N).
+  - Map insertion/update: O(log N) per node.
+
+- **Space Complexity:** O(N)
+  - Queue, map and answer vector.
+
+## 6. Key Learning
+
+The main observation:
+
+**Top View → First occurrence at each horizontal distance.**
+
+**Bottom View → Last occurrence at each horizontal distance during BFS.**
+
+Both problems use the same BFS + Horizontal Distance + Map technique. The major difference is how we update the map.
