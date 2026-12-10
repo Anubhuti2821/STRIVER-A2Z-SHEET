@@ -1,0 +1,65 @@
+### 1. Problem
+[LeetCode 106 – Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/)
+
+### 2. Approach
+- Store the index of every element of inorder traversal in a map.
+- Start from the last index of postorder because it contains the root.
+- Find the root's index in inorder to divide the tree into left and right subtrees.
+- Calculate the sizes of both subtrees.
+- Recursively construct the left and right subtrees using their respective index ranges.
+- Use reverse indexing in postorder: Root → Right → Left.
+
+### 3. Code
+
+```cpp
+class Solution {
+public:
+    TreeNode* buildTree(vector<int>& inorder, vector<int>& postorder) {
+        map<int,int> m;
+
+        for(int i = 0; i < inorder.size(); i++) {
+            m[inorder[i]] = i;
+        }
+
+        return helper(postorder, postorder.size()-1, 0,
+                      inorder, 0, inorder.size()-1, m);
+    }
+
+    TreeNode* helper(vector<int>& postorder, int poi, int poe,
+                     vector<int>& inorder, int ini, int ine,
+                     map<int,int>& m) {
+
+        if(poi < poe || ini > ine) {
+            return NULL;
+        }
+
+        TreeNode* root = new TreeNode(postorder[poi]);
+
+        int inroot = m[root->val];
+        int left = inroot - ini;
+        int right = ine - inroot;
+
+        root->left = helper(postorder, poi-right-1, poe,
+                            inorder, ini, inroot-1, m);
+
+        root->right = helper(postorder, poi-1, poi-right,
+                             inorder, inroot+1, ine, m);
+
+        return root;
+    }
+};
+```
+
+### 4. Time and Space Complexity
+- **Time:** O(n log n) – map insertion and lookup.
+- **Space:** O(n) – map + recursion stack in the worst case.
+
+### 5. Mistakes & Learnings
+- Initially used `poi - left - 1` for the left subtree.
+- Correct formula: `poi - right - 1`.
+- Reason: Reverse postorder follows Root → Right → Left, so the right subtree occupies the indices immediately before the root.
+- Always calculate subtree boundaries using the correct subtree size.
+
+### 6. Optimization
+- `map` can be replaced with `unordered_map` to get average O(1) lookup.
+- This improves average time complexity to **O(n)**.
