@@ -1,0 +1,47 @@
+### LeetCode 235 – Lowest Common Ancestor of a Binary Search Tree
+**Topic:** BST | Recursion
+
+**Approach:**
+1. If the root is NULL, return NULL.
+2. If `p` and `q` lie on opposite sides of the current root, or either of them is the root itself, then the current root is the LCA.
+3. If both `p` and `q` are greater than the current root, recursively search in the right subtree.
+4. Otherwise, recursively search in the left subtree.
+
+**Code:**
+```cpp
+class Solution {
+public:
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        if(root == NULL){
+            return NULL;
+        }
+
+        if((p->val >= root->val && q->val <= root->val) ||
+           (p->val <= root->val && q->val >= root->val)){
+            return root;
+        }
+        else if(p->val > root->val && q->val > root->val){
+            return lowestCommonAncestor(root->right, p, q);
+        }
+        else{
+            return lowestCommonAncestor(root->left, p, q);
+        }
+    }
+};
+```
+
+**Time Complexity:** O(H), where H is the height of the BST.
+
+- Balanced BST: O(log N)
+- Skewed BST: O(N)
+
+**Space Complexity:** O(H) due to the recursive call stack.
+
+**Mistakes & Learnings:**
+1. Used BST properties to eliminate unnecessary subtree searches.
+2. If both nodes are greater than the current root, move right.
+3. If both nodes are smaller, move left.
+4. If they lie on opposite sides, the current root is their LCA.
+5. Used `>=` and `<=` to handle the case where one of the nodes itself is the LCA.
+
+**Key Learning:** In a BST, the LCA can be found by identifying the first node where the paths to `p` and `q` split.
